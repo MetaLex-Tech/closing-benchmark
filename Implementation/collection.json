@@ -1,0 +1,34 @@
+{
+  "study": "MetaLeX closing implementation test",
+  "collectionDate": "2026-12-16",
+  "environment": "Python 3.14.10 on Linux. Bubblewrap with unshared namespaces, no network access, no user home and no project files. Each input got a new process, a 256 MiB address space limit, a two-second CPU limit and a four-second wall limit.",
+  "products": {
+    "chatgpt": "ChatGPT · Medium · unpersonalized temporary chat",
+    "gemini": "Gemini · Hydrogen · temporary chat",
+    "claude": "Claude · Sonnet 5.5 Medium · incognito chat"
+  },
+  "notes": [
+    "Each completed program came from a separate first response to the same specification. Only the prompt text was provided. Interface labels do not verify underlying model builds.",
+    "Gemini’s first session returned “I seem to be encountering an error. Can I try something else for you?” It supplied no program. We logged this as a service error. Sessions two and three yielded Gemini 2 and Gemini 3. We opened a fourth fresh session for slot 1 before scoring any code. No program was discarded or regenerated.",
+    "Gemini 1 is the fourth session. Its one visible Python block includes a stray Markdown fence and a second start. We verified that in the original chat. We cannot isolate whether the service, interface or model introduced it. The original source is scored as delivered.",
+    "Claude showed no remaining credits before we sent a prompt in the initial collection. We recorded that access failure separately. After the 11 p.m. Bogotá reset on December 16, we collected three first answers in fresh Claude incognito chats. The other six programs had already been scored. We verified the original archive and frozen files before resuming. All nine slots are complete.",
+    "We compared the first Python block in each Claude answer with the text copied from the chat and added a final file newline. We inspected each program before running it in the offline sandbox. We gave Claude no feedback or test cases.",
+    "Codex designed the panel, collected the programs and scored them for MetaLeX. The control program and reference calculation share an author. No independent reviewer checked the study."
+  ],
+  "claudeFollowUp": {
+    "date": "2026-12-16",
+    "timezone": "America/Bogota",
+    "interface": "Claude web",
+    "mode": "Incognito",
+    "modelLabel": "Sonnet 5.5",
+    "effortLabel": "Medium",
+    "promptSHA256WithoutFinalNewline": "bb99e2cca5d317df897eb046bd9bb9ec6e03500b7a4beca9fd61dafea42cf2d0",
+    "promptTimesLocal": {
+      "claude1": "23:39",
+      "claude2": "23:39",
+      "claude3": "23:40"
+    },
+    "accessFailuresAfterReset": 0,
+    "missingTrials": []
+  }
+}

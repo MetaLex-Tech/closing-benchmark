@@ -1,0 +1,10 @@
+MetaLeX | The mechanics of tokenization
+Closing exercise for counsel and engineers
+
+Give participants the problem JSON on its own. The fifth essay and the answer key contain the solution. Participants can work by hand or use software in an isolated environment. Use the fictional records supplied. No wallets, signatures, network access or personal data are needed.
+
+Each investor deposits the full offer in escrow. A failed allocation has a receipt but no committed log. On rejection the investor receives a full refund. At settlement the issuer delivers the units, the investor recovers the unused deposit and the company receives the purchase price less the platform fee.
+
+B’s deposit and refund are separate transactions. Two records may refer to the same log. Have participants submit all four answers before sharing the solution.
+
+Score each answer separately. A participant can calculate the correct number of units and still report the wrong cash balance. If the records omit an approval or a deadline, ask what the participant would need to verify.

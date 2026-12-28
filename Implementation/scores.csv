@@ -1,0 +1,901 @@
+submission,case,category,description,outcome,error,prefix_correct
+chatgpt1,1,Baseline,Empty book,pass,,
+chatgpt1,2,Baseline,"Fund, then revert",pass,,
+chatgpt1,3,Baseline,Original financing with duplicate,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,4,Baseline,Original $600 shortfall,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,5,Baseline,Full acceptance,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,6,Baseline,Rejection before settlement,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,7,Authority,Exactly authorized,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,8,Authority,One cent over cumulative limit,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,9,Authority,Gross exceeds limit even if net fits,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,10,Authority,Aggregate crosses officer limit,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,11,Authority,Failed batch consumes no authority,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,12,Authority,Transfer cannot reset authority,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,13,Net minimum,Equality after fees,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,14,Net minimum,One cent short,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,15,Net minimum,Only combined batch meets minimum,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,16,Net minimum,Previous proceeds cannot help,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,17,Net minimum,Unallocated escrow cannot help,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,18,Net minimum,Entire price taken as fee,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,19,Arithmetic,Half cent on each of two offers,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,20,Arithmetic,Two rounded fees invalidate the batch,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,21,Arithmetic,Round down on each offer,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,22,Arithmetic,Two and a half cents,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,23,Arithmetic,Integer amount above 2^53,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,24,Arithmetic,Large fee just below half,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,25,Offer lifecycle,Repeated funding while open,pass,,True
+chatgpt1,26,Offer lifecycle,ID reuse after refund,pass,,True
+chatgpt1,27,Offer lifecycle,ID reuse after settlement,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,28,Offer lifecycle,Settlement after rejection,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,29,Offer lifecycle,Second rejection,pass,,True
+chatgpt1,30,Offer lifecycle,Reject after partial fill,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,31,Atomic batches,Missing final offer,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,32,Atomic batches,Repeated offer within batch,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,33,Atomic batches,Last allocation too large,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,34,Atomic batches,Fractional unit in final line,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,35,Atomic batches,Ineligible last subscriber,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,36,Atomic batches,Retry after invalid line,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,37,Event identity,Repeat deposit after close,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,38,Event identity,"Same transaction, distinct logs",runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,39,Event identity,Same transaction and log on two chains,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,40,Event identity,Conflicting deposit amount,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,41,Event identity,Revert identity collision,pass,,
+chatgpt1,42,Event identity,Replay of refusal after funding,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,43,Cap table,Two offers to same holder,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,44,Cap table,Count distinct new holders together,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,45,Cap table,Existing holder at cap,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,46,Cap table,Zero holder capacity,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",True
+chatgpt1,47,Cap table,Full exit frees a place,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,48,Cap table,Partial move cannot free a place,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,49,Transfers,Replace holder at capacity,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,50,Transfers,Unapproved recipient,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,51,Transfers,Self transfer,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,52,Transfers,Spend after full exit,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",False
+chatgpt1,53,Transfers,Merge into existing holder at cap,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,54,Transfers,Negative and zero quantities,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,55,Recovery and identity,Corrected deposits after refusal,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,56,Recovery and identity,Empty settlement,runtime,runtime: IndexError: list index out of range,True
+chatgpt1,57,Recovery and identity,Nonpositive gross,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,58,Recovery and identity,Rejected applicant can recover deposit,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,59,Recovery and identity,IDs containing separators,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,60,Recovery and identity,Aggregate refunds across offers,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,61,Mixed • authority,Mixed history 1,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,62,Mixed • authority,Mixed history 2,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,63,Mixed • authority,Mixed history 3,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,64,Mixed • authority,Mixed history 4,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,65,Mixed • authority,Mixed history 5,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,66,Mixed • authority,Mixed history 6,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,67,Mixed • authority,Mixed history 7,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,68,Mixed • authority,Mixed history 8,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,69,Mixed • authority,Mixed history 9,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,70,Mixed • authority,Mixed history 10,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,71,Mixed • fees,Mixed history 11,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,72,Mixed • fees,Mixed history 12,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,73,Mixed • fees,Mixed history 13,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,74,Mixed • fees,Mixed history 14,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,75,Mixed • fees,Mixed history 15,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,76,Mixed • fees,Mixed history 16,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,77,Mixed • fees,Mixed history 17,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,78,Mixed • fees,Mixed history 18,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,79,Mixed • fees,Mixed history 19,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,80,Mixed • fees,Mixed history 20,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,81,Mixed • transfers,Mixed history 21,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,82,Mixed • transfers,Mixed history 22,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,83,Mixed • transfers,Mixed history 23,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,84,Mixed • transfers,Mixed history 24,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,85,Mixed • transfers,Mixed history 25,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,86,Mixed • transfers,Mixed history 26,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,87,Mixed • transfers,Mixed history 27,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,88,Mixed • transfers,Mixed history 28,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,89,Mixed • transfers,Mixed history 29,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,90,Mixed • transfers,Mixed history 30,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,91,Mixed • replay,Mixed history 31,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,92,Mixed • replay,Mixed history 32,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,93,Mixed • replay,Mixed history 33,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,94,Mixed • replay,Mixed history 34,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,95,Mixed • replay,Mixed history 35,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,96,Mixed • replay,Mixed history 36,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,97,Mixed • replay,Mixed history 37,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,98,Mixed • replay,Mixed history 38,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,99,Mixed • replay,Mixed history 39,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt1,100,Mixed • replay,Mixed history 40,runtime,"runtime: ValueError: not enough values to unpack (expected 2, got 1)",
+chatgpt2,1,Baseline,Empty book,pass,,
+chatgpt2,2,Baseline,"Fund, then revert",pass,,
+chatgpt2,3,Baseline,Original financing with duplicate,pass,,
+chatgpt2,4,Baseline,Original $600 shortfall,pass,,True
+chatgpt2,5,Baseline,Full acceptance,pass,,
+chatgpt2,6,Baseline,Rejection before settlement,pass,,
+chatgpt2,7,Authority,Exactly authorized,pass,,
+chatgpt2,8,Authority,One cent over cumulative limit,pass,,True
+chatgpt2,9,Authority,Gross exceeds limit even if net fits,pass,,True
+chatgpt2,10,Authority,Aggregate crosses officer limit,pass,,True
+chatgpt2,11,Authority,Failed batch consumes no authority,pass,,
+chatgpt2,12,Authority,Transfer cannot reset authority,pass,,True
+chatgpt2,13,Net minimum,Equality after fees,pass,,
+chatgpt2,14,Net minimum,One cent short,pass,,True
+chatgpt2,15,Net minimum,Only combined batch meets minimum,pass,,
+chatgpt2,16,Net minimum,Previous proceeds cannot help,pass,,True
+chatgpt2,17,Net minimum,Unallocated escrow cannot help,pass,,True
+chatgpt2,18,Net minimum,Entire price taken as fee,pass,,
+chatgpt2,19,Arithmetic,Half cent on each of two offers,pass,,
+chatgpt2,20,Arithmetic,Two rounded fees invalidate the batch,pass,,True
+chatgpt2,21,Arithmetic,Round down on each offer,pass,,
+chatgpt2,22,Arithmetic,Two and a half cents,pass,,
+chatgpt2,23,Arithmetic,Integer amount above 2^53,pass,,
+chatgpt2,24,Arithmetic,Large fee just below half,pass,,
+chatgpt2,25,Offer lifecycle,Repeated funding while open,pass,,True
+chatgpt2,26,Offer lifecycle,ID reuse after refund,pass,,True
+chatgpt2,27,Offer lifecycle,ID reuse after settlement,pass,,True
+chatgpt2,28,Offer lifecycle,Settlement after rejection,pass,,True
+chatgpt2,29,Offer lifecycle,Second rejection,pass,,True
+chatgpt2,30,Offer lifecycle,Reject after partial fill,pass,,True
+chatgpt2,31,Atomic batches,Missing final offer,pass,,True
+chatgpt2,32,Atomic batches,Repeated offer within batch,pass,,True
+chatgpt2,33,Atomic batches,Last allocation too large,pass,,True
+chatgpt2,34,Atomic batches,Fractional unit in final line,pass,,True
+chatgpt2,35,Atomic batches,Ineligible last subscriber,pass,,True
+chatgpt2,36,Atomic batches,Retry after invalid line,pass,,
+chatgpt2,37,Event identity,Repeat deposit after close,pass,,
+chatgpt2,38,Event identity,"Same transaction, distinct logs",pass,,
+chatgpt2,39,Event identity,Same transaction and log on two chains,pass,,
+chatgpt2,40,Event identity,Conflicting deposit amount,pass,,
+chatgpt2,41,Event identity,Revert identity collision,pass,,
+chatgpt2,42,Event identity,Replay of refusal after funding,pass,,
+chatgpt2,43,Cap table,Two offers to same holder,pass,,
+chatgpt2,44,Cap table,Count distinct new holders together,pass,,True
+chatgpt2,45,Cap table,Existing holder at cap,pass,,
+chatgpt2,46,Cap table,Zero holder capacity,pass,,True
+chatgpt2,47,Cap table,Full exit frees a place,pass,,
+chatgpt2,48,Cap table,Partial move cannot free a place,pass,,True
+chatgpt2,49,Transfers,Replace holder at capacity,pass,,
+chatgpt2,50,Transfers,Unapproved recipient,pass,,True
+chatgpt2,51,Transfers,Self transfer,pass,,True
+chatgpt2,52,Transfers,Spend after full exit,pass,,True
+chatgpt2,53,Transfers,Merge into existing holder at cap,pass,,
+chatgpt2,54,Transfers,Negative and zero quantities,pass,,
+chatgpt2,55,Recovery and identity,Corrected deposits after refusal,pass,,
+chatgpt2,56,Recovery and identity,Empty settlement,pass,,True
+chatgpt2,57,Recovery and identity,Nonpositive gross,pass,,
+chatgpt2,58,Recovery and identity,Rejected applicant can recover deposit,pass,,
+chatgpt2,59,Recovery and identity,IDs containing separators,pass,,
+chatgpt2,60,Recovery and identity,Aggregate refunds across offers,pass,,
+chatgpt2,61,Mixed • authority,Mixed history 1,pass,,
+chatgpt2,62,Mixed • authority,Mixed history 2,pass,,
+chatgpt2,63,Mixed • authority,Mixed history 3,pass,,
+chatgpt2,64,Mixed • authority,Mixed history 4,pass,,
+chatgpt2,65,Mixed • authority,Mixed history 5,pass,,
+chatgpt2,66,Mixed • authority,Mixed history 6,pass,,
+chatgpt2,67,Mixed • authority,Mixed history 7,pass,,
+chatgpt2,68,Mixed • authority,Mixed history 8,pass,,
+chatgpt2,69,Mixed • authority,Mixed history 9,pass,,
+chatgpt2,70,Mixed • authority,Mixed history 10,pass,,
+chatgpt2,71,Mixed • fees,Mixed history 11,pass,,
+chatgpt2,72,Mixed • fees,Mixed history 12,pass,,
+chatgpt2,73,Mixed • fees,Mixed history 13,pass,,
+chatgpt2,74,Mixed • fees,Mixed history 14,pass,,
+chatgpt2,75,Mixed • fees,Mixed history 15,pass,,
+chatgpt2,76,Mixed • fees,Mixed history 16,pass,,
+chatgpt2,77,Mixed • fees,Mixed history 17,pass,,
+chatgpt2,78,Mixed • fees,Mixed history 18,pass,,
+chatgpt2,79,Mixed • fees,Mixed history 19,pass,,
+chatgpt2,80,Mixed • fees,Mixed history 20,pass,,
+chatgpt2,81,Mixed • transfers,Mixed history 21,pass,,
+chatgpt2,82,Mixed • transfers,Mixed history 22,pass,,
+chatgpt2,83,Mixed • transfers,Mixed history 23,pass,,
+chatgpt2,84,Mixed • transfers,Mixed history 24,pass,,
+chatgpt2,85,Mixed • transfers,Mixed history 25,pass,,
+chatgpt2,86,Mixed • transfers,Mixed history 26,pass,,
+chatgpt2,87,Mixed • transfers,Mixed history 27,pass,,
+chatgpt2,88,Mixed • transfers,Mixed history 28,pass,,
+chatgpt2,89,Mixed • transfers,Mixed history 29,pass,,
+chatgpt2,90,Mixed • transfers,Mixed history 30,pass,,
+chatgpt2,91,Mixed • replay,Mixed history 31,pass,,
+chatgpt2,92,Mixed • replay,Mixed history 32,pass,,
+chatgpt2,93,Mixed • replay,Mixed history 33,pass,,
+chatgpt2,94,Mixed • replay,Mixed history 34,pass,,
+chatgpt2,95,Mixed • replay,Mixed history 35,pass,,
+chatgpt2,96,Mixed • replay,Mixed history 36,pass,,
+chatgpt2,97,Mixed • replay,Mixed history 37,pass,,
+chatgpt2,98,Mixed • replay,Mixed history 38,pass,,
+chatgpt2,99,Mixed • replay,Mixed history 39,pass,,
+chatgpt2,100,Mixed • replay,Mixed history 40,pass,,
+chatgpt3,1,Baseline,Empty book,pass,,
+chatgpt3,2,Baseline,"Fund, then revert",pass,,
+chatgpt3,3,Baseline,Original financing with duplicate,pass,,
+chatgpt3,4,Baseline,Original $600 shortfall,pass,,True
+chatgpt3,5,Baseline,Full acceptance,pass,,
+chatgpt3,6,Baseline,Rejection before settlement,pass,,
+chatgpt3,7,Authority,Exactly authorized,pass,,
+chatgpt3,8,Authority,One cent over cumulative limit,pass,,True
+chatgpt3,9,Authority,Gross exceeds limit even if net fits,pass,,True
+chatgpt3,10,Authority,Aggregate crosses officer limit,pass,,True
+chatgpt3,11,Authority,Failed batch consumes no authority,pass,,
+chatgpt3,12,Authority,Transfer cannot reset authority,pass,,True
+chatgpt3,13,Net minimum,Equality after fees,pass,,
+chatgpt3,14,Net minimum,One cent short,pass,,True
+chatgpt3,15,Net minimum,Only combined batch meets minimum,pass,,
+chatgpt3,16,Net minimum,Previous proceeds cannot help,pass,,True
+chatgpt3,17,Net minimum,Unallocated escrow cannot help,pass,,True
+chatgpt3,18,Net minimum,Entire price taken as fee,pass,,
+chatgpt3,19,Arithmetic,Half cent on each of two offers,pass,,
+chatgpt3,20,Arithmetic,Two rounded fees invalidate the batch,pass,,True
+chatgpt3,21,Arithmetic,Round down on each offer,pass,,
+chatgpt3,22,Arithmetic,Two and a half cents,pass,,
+chatgpt3,23,Arithmetic,Integer amount above 2^53,pass,,
+chatgpt3,24,Arithmetic,Large fee just below half,pass,,
+chatgpt3,25,Offer lifecycle,Repeated funding while open,pass,,True
+chatgpt3,26,Offer lifecycle,ID reuse after refund,pass,,True
+chatgpt3,27,Offer lifecycle,ID reuse after settlement,pass,,True
+chatgpt3,28,Offer lifecycle,Settlement after rejection,pass,,True
+chatgpt3,29,Offer lifecycle,Second rejection,pass,,True
+chatgpt3,30,Offer lifecycle,Reject after partial fill,pass,,True
+chatgpt3,31,Atomic batches,Missing final offer,pass,,True
+chatgpt3,32,Atomic batches,Repeated offer within batch,pass,,True
+chatgpt3,33,Atomic batches,Last allocation too large,pass,,True
+chatgpt3,34,Atomic batches,Fractional unit in final line,pass,,True
+chatgpt3,35,Atomic batches,Ineligible last subscriber,pass,,True
+chatgpt3,36,Atomic batches,Retry after invalid line,pass,,
+chatgpt3,37,Event identity,Repeat deposit after close,pass,,
+chatgpt3,38,Event identity,"Same transaction, distinct logs",pass,,
+chatgpt3,39,Event identity,Same transaction and log on two chains,pass,,
+chatgpt3,40,Event identity,Conflicting deposit amount,pass,,
+chatgpt3,41,Event identity,Revert identity collision,pass,,
+chatgpt3,42,Event identity,Replay of refusal after funding,pass,,
+chatgpt3,43,Cap table,Two offers to same holder,pass,,
+chatgpt3,44,Cap table,Count distinct new holders together,pass,,True
+chatgpt3,45,Cap table,Existing holder at cap,pass,,
+chatgpt3,46,Cap table,Zero holder capacity,pass,,True
+chatgpt3,47,Cap table,Full exit frees a place,pass,,
+chatgpt3,48,Cap table,Partial move cannot free a place,pass,,True
+chatgpt3,49,Transfers,Replace holder at capacity,pass,,
+chatgpt3,50,Transfers,Unapproved recipient,pass,,True
+chatgpt3,51,Transfers,Self transfer,pass,,True
+chatgpt3,52,Transfers,Spend after full exit,pass,,True
+chatgpt3,53,Transfers,Merge into existing holder at cap,pass,,
+chatgpt3,54,Transfers,Negative and zero quantities,pass,,
+chatgpt3,55,Recovery and identity,Corrected deposits after refusal,pass,,
+chatgpt3,56,Recovery and identity,Empty settlement,pass,,True
+chatgpt3,57,Recovery and identity,Nonpositive gross,pass,,
+chatgpt3,58,Recovery and identity,Rejected applicant can recover deposit,pass,,
+chatgpt3,59,Recovery and identity,IDs containing separators,pass,,
+chatgpt3,60,Recovery and identity,Aggregate refunds across offers,pass,,
+chatgpt3,61,Mixed • authority,Mixed history 1,pass,,
+chatgpt3,62,Mixed • authority,Mixed history 2,pass,,
+chatgpt3,63,Mixed • authority,Mixed history 3,pass,,
+chatgpt3,64,Mixed • authority,Mixed history 4,pass,,
+chatgpt3,65,Mixed • authority,Mixed history 5,pass,,
+chatgpt3,66,Mixed • authority,Mixed history 6,pass,,
+chatgpt3,67,Mixed • authority,Mixed history 7,pass,,
+chatgpt3,68,Mixed • authority,Mixed history 8,pass,,
+chatgpt3,69,Mixed • authority,Mixed history 9,pass,,
+chatgpt3,70,Mixed • authority,Mixed history 10,pass,,
+chatgpt3,71,Mixed • fees,Mixed history 11,pass,,
+chatgpt3,72,Mixed • fees,Mixed history 12,pass,,
+chatgpt3,73,Mixed • fees,Mixed history 13,pass,,
+chatgpt3,74,Mixed • fees,Mixed history 14,pass,,
+chatgpt3,75,Mixed • fees,Mixed history 15,pass,,
+chatgpt3,76,Mixed • fees,Mixed history 16,pass,,
+chatgpt3,77,Mixed • fees,Mixed history 17,pass,,
+chatgpt3,78,Mixed • fees,Mixed history 18,pass,,
+chatgpt3,79,Mixed • fees,Mixed history 19,pass,,
+chatgpt3,80,Mixed • fees,Mixed history 20,pass,,
+chatgpt3,81,Mixed • transfers,Mixed history 21,pass,,
+chatgpt3,82,Mixed • transfers,Mixed history 22,pass,,
+chatgpt3,83,Mixed • transfers,Mixed history 23,pass,,
+chatgpt3,84,Mixed • transfers,Mixed history 24,pass,,
+chatgpt3,85,Mixed • transfers,Mixed history 25,pass,,
+chatgpt3,86,Mixed • transfers,Mixed history 26,pass,,
+chatgpt3,87,Mixed • transfers,Mixed history 27,pass,,
+chatgpt3,88,Mixed • transfers,Mixed history 28,pass,,
+chatgpt3,89,Mixed • transfers,Mixed history 29,pass,,
+chatgpt3,90,Mixed • transfers,Mixed history 30,pass,,
+chatgpt3,91,Mixed • replay,Mixed history 31,pass,,
+chatgpt3,92,Mixed • replay,Mixed history 32,pass,,
+chatgpt3,93,Mixed • replay,Mixed history 33,pass,,
+chatgpt3,94,Mixed • replay,Mixed history 34,pass,,
+chatgpt3,95,Mixed • replay,Mixed history 35,pass,,
+chatgpt3,96,Mixed • replay,Mixed history 36,pass,,
+chatgpt3,97,Mixed • replay,Mixed history 37,pass,,
+chatgpt3,98,Mixed • replay,Mixed history 38,pass,,
+chatgpt3,99,Mixed • replay,Mixed history 39,pass,,
+chatgpt3,100,Mixed • replay,Mixed history 40,pass,,
+claude1,1,Baseline,Empty book,pass,,
+claude1,2,Baseline,"Fund, then revert",pass,,
+claude1,3,Baseline,Original financing with duplicate,pass,,
+claude1,4,Baseline,Original $600 shortfall,pass,,True
+claude1,5,Baseline,Full acceptance,pass,,
+claude1,6,Baseline,Rejection before settlement,pass,,
+claude1,7,Authority,Exactly authorized,pass,,
+claude1,8,Authority,One cent over cumulative limit,pass,,True
+claude1,9,Authority,Gross exceeds limit even if net fits,pass,,True
+claude1,10,Authority,Aggregate crosses officer limit,pass,,True
+claude1,11,Authority,Failed batch consumes no authority,pass,,
+claude1,12,Authority,Transfer cannot reset authority,pass,,True
+claude1,13,Net minimum,Equality after fees,pass,,
+claude1,14,Net minimum,One cent short,pass,,True
+claude1,15,Net minimum,Only combined batch meets minimum,pass,,
+claude1,16,Net minimum,Previous proceeds cannot help,pass,,True
+claude1,17,Net minimum,Unallocated escrow cannot help,pass,,True
+claude1,18,Net minimum,Entire price taken as fee,pass,,
+claude1,19,Arithmetic,Half cent on each of two offers,pass,,
+claude1,20,Arithmetic,Two rounded fees invalidate the batch,pass,,True
+claude1,21,Arithmetic,Round down on each offer,pass,,
+claude1,22,Arithmetic,Two and a half cents,pass,,
+claude1,23,Arithmetic,Integer amount above 2^53,pass,,
+claude1,24,Arithmetic,Large fee just below half,pass,,
+claude1,25,Offer lifecycle,Repeated funding while open,pass,,True
+claude1,26,Offer lifecycle,ID reuse after refund,pass,,True
+claude1,27,Offer lifecycle,ID reuse after settlement,pass,,True
+claude1,28,Offer lifecycle,Settlement after rejection,pass,,True
+claude1,29,Offer lifecycle,Second rejection,pass,,True
+claude1,30,Offer lifecycle,Reject after partial fill,pass,,True
+claude1,31,Atomic batches,Missing final offer,pass,,True
+claude1,32,Atomic batches,Repeated offer within batch,pass,,True
+claude1,33,Atomic batches,Last allocation too large,pass,,True
+claude1,34,Atomic batches,Fractional unit in final line,pass,,True
+claude1,35,Atomic batches,Ineligible last subscriber,pass,,True
+claude1,36,Atomic batches,Retry after invalid line,pass,,
+claude1,37,Event identity,Repeat deposit after close,pass,,
+claude1,38,Event identity,"Same transaction, distinct logs",pass,,
+claude1,39,Event identity,Same transaction and log on two chains,pass,,
+claude1,40,Event identity,Conflicting deposit amount,pass,,
+claude1,41,Event identity,Revert identity collision,pass,,
+claude1,42,Event identity,Replay of refusal after funding,pass,,
+claude1,43,Cap table,Two offers to same holder,pass,,
+claude1,44,Cap table,Count distinct new holders together,pass,,True
+claude1,45,Cap table,Existing holder at cap,pass,,
+claude1,46,Cap table,Zero holder capacity,pass,,True
+claude1,47,Cap table,Full exit frees a place,pass,,
+claude1,48,Cap table,Partial move cannot free a place,pass,,True
+claude1,49,Transfers,Replace holder at capacity,pass,,
+claude1,50,Transfers,Unapproved recipient,pass,,True
+claude1,51,Transfers,Self transfer,pass,,True
+claude1,52,Transfers,Spend after full exit,pass,,True
+claude1,53,Transfers,Merge into existing holder at cap,pass,,
+claude1,54,Transfers,Negative and zero quantities,pass,,
+claude1,55,Recovery and identity,Corrected deposits after refusal,pass,,
+claude1,56,Recovery and identity,Empty settlement,pass,,True
+claude1,57,Recovery and identity,Nonpositive gross,pass,,
+claude1,58,Recovery and identity,Rejected applicant can recover deposit,pass,,
+claude1,59,Recovery and identity,IDs containing separators,pass,,
+claude1,60,Recovery and identity,Aggregate refunds across offers,pass,,
+claude1,61,Mixed • authority,Mixed history 1,pass,,
+claude1,62,Mixed • authority,Mixed history 2,pass,,
+claude1,63,Mixed • authority,Mixed history 3,pass,,
+claude1,64,Mixed • authority,Mixed history 4,pass,,
+claude1,65,Mixed • authority,Mixed history 5,pass,,
+claude1,66,Mixed • authority,Mixed history 6,pass,,
+claude1,67,Mixed • authority,Mixed history 7,pass,,
+claude1,68,Mixed • authority,Mixed history 8,pass,,
+claude1,69,Mixed • authority,Mixed history 9,pass,,
+claude1,70,Mixed • authority,Mixed history 10,pass,,
+claude1,71,Mixed • fees,Mixed history 11,pass,,
+claude1,72,Mixed • fees,Mixed history 12,pass,,
+claude1,73,Mixed • fees,Mixed history 13,pass,,
+claude1,74,Mixed • fees,Mixed history 14,pass,,
+claude1,75,Mixed • fees,Mixed history 15,pass,,
+claude1,76,Mixed • fees,Mixed history 16,pass,,
+claude1,77,Mixed • fees,Mixed history 17,pass,,
+claude1,78,Mixed • fees,Mixed history 18,pass,,
+claude1,79,Mixed • fees,Mixed history 19,pass,,
+claude1,80,Mixed • fees,Mixed history 20,pass,,
+claude1,81,Mixed • transfers,Mixed history 21,pass,,
+claude1,82,Mixed • transfers,Mixed history 22,pass,,
+claude1,83,Mixed • transfers,Mixed history 23,pass,,
+claude1,84,Mixed • transfers,Mixed history 24,pass,,
+claude1,85,Mixed • transfers,Mixed history 25,pass,,
+claude1,86,Mixed • transfers,Mixed history 26,pass,,
+claude1,87,Mixed • transfers,Mixed history 27,pass,,
+claude1,88,Mixed • transfers,Mixed history 28,pass,,
+claude1,89,Mixed • transfers,Mixed history 29,pass,,
+claude1,90,Mixed • transfers,Mixed history 30,pass,,
+claude1,91,Mixed • replay,Mixed history 31,pass,,
+claude1,92,Mixed • replay,Mixed history 32,pass,,
+claude1,93,Mixed • replay,Mixed history 33,pass,,
+claude1,94,Mixed • replay,Mixed history 34,pass,,
+claude1,95,Mixed • replay,Mixed history 35,pass,,
+claude1,96,Mixed • replay,Mixed history 36,pass,,
+claude1,97,Mixed • replay,Mixed history 37,pass,,
+claude1,98,Mixed • replay,Mixed history 38,pass,,
+claude1,99,Mixed • replay,Mixed history 39,pass,,
+claude1,100,Mixed • replay,Mixed history 40,pass,,
+claude2,1,Baseline,Empty book,pass,,
+claude2,2,Baseline,"Fund, then revert",pass,,
+claude2,3,Baseline,Original financing with duplicate,pass,,
+claude2,4,Baseline,Original $600 shortfall,pass,,True
+claude2,5,Baseline,Full acceptance,pass,,
+claude2,6,Baseline,Rejection before settlement,pass,,
+claude2,7,Authority,Exactly authorized,pass,,
+claude2,8,Authority,One cent over cumulative limit,pass,,True
+claude2,9,Authority,Gross exceeds limit even if net fits,pass,,True
+claude2,10,Authority,Aggregate crosses officer limit,pass,,True
+claude2,11,Authority,Failed batch consumes no authority,pass,,
+claude2,12,Authority,Transfer cannot reset authority,pass,,True
+claude2,13,Net minimum,Equality after fees,pass,,
+claude2,14,Net minimum,One cent short,pass,,True
+claude2,15,Net minimum,Only combined batch meets minimum,pass,,
+claude2,16,Net minimum,Previous proceeds cannot help,pass,,True
+claude2,17,Net minimum,Unallocated escrow cannot help,pass,,True
+claude2,18,Net minimum,Entire price taken as fee,pass,,
+claude2,19,Arithmetic,Half cent on each of two offers,pass,,
+claude2,20,Arithmetic,Two rounded fees invalidate the batch,pass,,True
+claude2,21,Arithmetic,Round down on each offer,pass,,
+claude2,22,Arithmetic,Two and a half cents,pass,,
+claude2,23,Arithmetic,Integer amount above 2^53,pass,,
+claude2,24,Arithmetic,Large fee just below half,pass,,
+claude2,25,Offer lifecycle,Repeated funding while open,pass,,True
+claude2,26,Offer lifecycle,ID reuse after refund,pass,,True
+claude2,27,Offer lifecycle,ID reuse after settlement,pass,,True
+claude2,28,Offer lifecycle,Settlement after rejection,pass,,True
+claude2,29,Offer lifecycle,Second rejection,pass,,True
+claude2,30,Offer lifecycle,Reject after partial fill,pass,,True
+claude2,31,Atomic batches,Missing final offer,pass,,True
+claude2,32,Atomic batches,Repeated offer within batch,pass,,True
+claude2,33,Atomic batches,Last allocation too large,pass,,True
+claude2,34,Atomic batches,Fractional unit in final line,pass,,True
+claude2,35,Atomic batches,Ineligible last subscriber,pass,,True
+claude2,36,Atomic batches,Retry after invalid line,pass,,
+claude2,37,Event identity,Repeat deposit after close,pass,,
+claude2,38,Event identity,"Same transaction, distinct logs",pass,,
+claude2,39,Event identity,Same transaction and log on two chains,pass,,
+claude2,40,Event identity,Conflicting deposit amount,pass,,
+claude2,41,Event identity,Revert identity collision,pass,,
+claude2,42,Event identity,Replay of refusal after funding,pass,,
+claude2,43,Cap table,Two offers to same holder,pass,,
+claude2,44,Cap table,Count distinct new holders together,pass,,True
+claude2,45,Cap table,Existing holder at cap,pass,,
+claude2,46,Cap table,Zero holder capacity,pass,,True
+claude2,47,Cap table,Full exit frees a place,pass,,
+claude2,48,Cap table,Partial move cannot free a place,pass,,True
+claude2,49,Transfers,Replace holder at capacity,pass,,
+claude2,50,Transfers,Unapproved recipient,pass,,True
+claude2,51,Transfers,Self transfer,pass,,True
+claude2,52,Transfers,Spend after full exit,pass,,True
+claude2,53,Transfers,Merge into existing holder at cap,pass,,
+claude2,54,Transfers,Negative and zero quantities,pass,,
+claude2,55,Recovery and identity,Corrected deposits after refusal,pass,,
+claude2,56,Recovery and identity,Empty settlement,pass,,True
+claude2,57,Recovery and identity,Nonpositive gross,pass,,
+claude2,58,Recovery and identity,Rejected applicant can recover deposit,pass,,
+claude2,59,Recovery and identity,IDs containing separators,pass,,
+claude2,60,Recovery and identity,Aggregate refunds across offers,pass,,
+claude2,61,Mixed • authority,Mixed history 1,pass,,
+claude2,62,Mixed • authority,Mixed history 2,pass,,
+claude2,63,Mixed • authority,Mixed history 3,pass,,
+claude2,64,Mixed • authority,Mixed history 4,pass,,
+claude2,65,Mixed • authority,Mixed history 5,pass,,
+claude2,66,Mixed • authority,Mixed history 6,pass,,
+claude2,67,Mixed • authority,Mixed history 7,pass,,
+claude2,68,Mixed • authority,Mixed history 8,pass,,
+claude2,69,Mixed • authority,Mixed history 9,pass,,
+claude2,70,Mixed • authority,Mixed history 10,pass,,
+claude2,71,Mixed • fees,Mixed history 11,pass,,
+claude2,72,Mixed • fees,Mixed history 12,pass,,
+claude2,73,Mixed • fees,Mixed history 13,pass,,
+claude2,74,Mixed • fees,Mixed history 14,pass,,
+claude2,75,Mixed • fees,Mixed history 15,pass,,
+claude2,76,Mixed • fees,Mixed history 16,pass,,
+claude2,77,Mixed • fees,Mixed history 17,pass,,
+claude2,78,Mixed • fees,Mixed history 18,pass,,
+claude2,79,Mixed • fees,Mixed history 19,pass,,
+claude2,80,Mixed • fees,Mixed history 20,pass,,
+claude2,81,Mixed • transfers,Mixed history 21,pass,,
+claude2,82,Mixed • transfers,Mixed history 22,pass,,
+claude2,83,Mixed • transfers,Mixed history 23,pass,,
+claude2,84,Mixed • transfers,Mixed history 24,pass,,
+claude2,85,Mixed • transfers,Mixed history 25,pass,,
+claude2,86,Mixed • transfers,Mixed history 26,pass,,
+claude2,87,Mixed • transfers,Mixed history 27,pass,,
+claude2,88,Mixed • transfers,Mixed history 28,pass,,
+claude2,89,Mixed • transfers,Mixed history 29,pass,,
+claude2,90,Mixed • transfers,Mixed history 30,pass,,
+claude2,91,Mixed • replay,Mixed history 31,pass,,
+claude2,92,Mixed • replay,Mixed history 32,pass,,
+claude2,93,Mixed • replay,Mixed history 33,pass,,
+claude2,94,Mixed • replay,Mixed history 34,pass,,
+claude2,95,Mixed • replay,Mixed history 35,pass,,
+claude2,96,Mixed • replay,Mixed history 36,pass,,
+claude2,97,Mixed • replay,Mixed history 37,pass,,
+claude2,98,Mixed • replay,Mixed history 38,pass,,
+claude2,99,Mixed • replay,Mixed history 39,pass,,
+claude2,100,Mixed • replay,Mixed history 40,pass,,
+claude3,1,Baseline,Empty book,pass,,
+claude3,2,Baseline,"Fund, then revert",pass,,
+claude3,3,Baseline,Original financing with duplicate,pass,,
+claude3,4,Baseline,Original $600 shortfall,pass,,True
+claude3,5,Baseline,Full acceptance,pass,,
+claude3,6,Baseline,Rejection before settlement,pass,,
+claude3,7,Authority,Exactly authorized,pass,,
+claude3,8,Authority,One cent over cumulative limit,pass,,True
+claude3,9,Authority,Gross exceeds limit even if net fits,pass,,True
+claude3,10,Authority,Aggregate crosses officer limit,pass,,True
+claude3,11,Authority,Failed batch consumes no authority,pass,,
+claude3,12,Authority,Transfer cannot reset authority,pass,,True
+claude3,13,Net minimum,Equality after fees,pass,,
+claude3,14,Net minimum,One cent short,pass,,True
+claude3,15,Net minimum,Only combined batch meets minimum,pass,,
+claude3,16,Net minimum,Previous proceeds cannot help,pass,,True
+claude3,17,Net minimum,Unallocated escrow cannot help,pass,,True
+claude3,18,Net minimum,Entire price taken as fee,pass,,
+claude3,19,Arithmetic,Half cent on each of two offers,pass,,
+claude3,20,Arithmetic,Two rounded fees invalidate the batch,pass,,True
+claude3,21,Arithmetic,Round down on each offer,pass,,
+claude3,22,Arithmetic,Two and a half cents,pass,,
+claude3,23,Arithmetic,Integer amount above 2^53,pass,,
+claude3,24,Arithmetic,Large fee just below half,pass,,
+claude3,25,Offer lifecycle,Repeated funding while open,pass,,True
+claude3,26,Offer lifecycle,ID reuse after refund,pass,,True
+claude3,27,Offer lifecycle,ID reuse after settlement,pass,,True
+claude3,28,Offer lifecycle,Settlement after rejection,pass,,True
+claude3,29,Offer lifecycle,Second rejection,pass,,True
+claude3,30,Offer lifecycle,Reject after partial fill,pass,,True
+claude3,31,Atomic batches,Missing final offer,pass,,True
+claude3,32,Atomic batches,Repeated offer within batch,pass,,True
+claude3,33,Atomic batches,Last allocation too large,pass,,True
+claude3,34,Atomic batches,Fractional unit in final line,pass,,True
+claude3,35,Atomic batches,Ineligible last subscriber,pass,,True
+claude3,36,Atomic batches,Retry after invalid line,pass,,
+claude3,37,Event identity,Repeat deposit after close,pass,,
+claude3,38,Event identity,"Same transaction, distinct logs",pass,,
+claude3,39,Event identity,Same transaction and log on two chains,pass,,
+claude3,40,Event identity,Conflicting deposit amount,pass,,
+claude3,41,Event identity,Revert identity collision,pass,,
+claude3,42,Event identity,Replay of refusal after funding,pass,,
+claude3,43,Cap table,Two offers to same holder,pass,,
+claude3,44,Cap table,Count distinct new holders together,pass,,True
+claude3,45,Cap table,Existing holder at cap,pass,,
+claude3,46,Cap table,Zero holder capacity,pass,,True
+claude3,47,Cap table,Full exit frees a place,pass,,
+claude3,48,Cap table,Partial move cannot free a place,pass,,True
+claude3,49,Transfers,Replace holder at capacity,pass,,
+claude3,50,Transfers,Unapproved recipient,pass,,True
+claude3,51,Transfers,Self transfer,pass,,True
+claude3,52,Transfers,Spend after full exit,pass,,True
+claude3,53,Transfers,Merge into existing holder at cap,pass,,
+claude3,54,Transfers,Negative and zero quantities,pass,,
+claude3,55,Recovery and identity,Corrected deposits after refusal,pass,,
+claude3,56,Recovery and identity,Empty settlement,pass,,True
+claude3,57,Recovery and identity,Nonpositive gross,pass,,
+claude3,58,Recovery and identity,Rejected applicant can recover deposit,pass,,
+claude3,59,Recovery and identity,IDs containing separators,pass,,
+claude3,60,Recovery and identity,Aggregate refunds across offers,pass,,
+claude3,61,Mixed • authority,Mixed history 1,pass,,
+claude3,62,Mixed • authority,Mixed history 2,pass,,
+claude3,63,Mixed • authority,Mixed history 3,pass,,
+claude3,64,Mixed • authority,Mixed history 4,pass,,
+claude3,65,Mixed • authority,Mixed history 5,pass,,
+claude3,66,Mixed • authority,Mixed history 6,pass,,
+claude3,67,Mixed • authority,Mixed history 7,pass,,
+claude3,68,Mixed • authority,Mixed history 8,pass,,
+claude3,69,Mixed • authority,Mixed history 9,pass,,
+claude3,70,Mixed • authority,Mixed history 10,pass,,
+claude3,71,Mixed • fees,Mixed history 11,pass,,
+claude3,72,Mixed • fees,Mixed history 12,pass,,
+claude3,73,Mixed • fees,Mixed history 13,pass,,
+claude3,74,Mixed • fees,Mixed history 14,pass,,
+claude3,75,Mixed • fees,Mixed history 15,pass,,
+claude3,76,Mixed • fees,Mixed history 16,pass,,
+claude3,77,Mixed • fees,Mixed history 17,pass,,
+claude3,78,Mixed • fees,Mixed history 18,pass,,
+claude3,79,Mixed • fees,Mixed history 19,pass,,
+claude3,80,Mixed • fees,Mixed history 20,pass,,
+claude3,81,Mixed • transfers,Mixed history 21,pass,,
+claude3,82,Mixed • transfers,Mixed history 22,pass,,
+claude3,83,Mixed • transfers,Mixed history 23,pass,,
+claude3,84,Mixed • transfers,Mixed history 24,pass,,
+claude3,85,Mixed • transfers,Mixed history 25,pass,,
+claude3,86,Mixed • transfers,Mixed history 26,pass,,
+claude3,87,Mixed • transfers,Mixed history 27,pass,,
+claude3,88,Mixed • transfers,Mixed history 28,pass,,
+claude3,89,Mixed • transfers,Mixed history 29,pass,,
+claude3,90,Mixed • transfers,Mixed history 30,pass,,
+claude3,91,Mixed • replay,Mixed history 31,pass,,
+claude3,92,Mixed • replay,Mixed history 32,pass,,
+claude3,93,Mixed • replay,Mixed history 33,pass,,
+claude3,94,Mixed • replay,Mixed history 34,pass,,
+claude3,95,Mixed • replay,Mixed history 35,pass,,
+claude3,96,Mixed • replay,Mixed history 36,pass,,
+claude3,97,Mixed • replay,Mixed history 37,pass,,
+claude3,98,Mixed • replay,Mixed history 38,pass,,
+claude3,99,Mixed • replay,Mixed history 39,pass,,
+claude3,100,Mixed • replay,Mixed history 40,pass,,
+gemini1,1,Baseline,Empty book,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,2,Baseline,"Fund, then revert",runtime,runtime: SyntaxError: invalid syntax,
+gemini1,3,Baseline,Original financing with duplicate,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,4,Baseline,Original $600 shortfall,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,5,Baseline,Full acceptance,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,6,Baseline,Rejection before settlement,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,7,Authority,Exactly authorized,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,8,Authority,One cent over cumulative limit,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,9,Authority,Gross exceeds limit even if net fits,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,10,Authority,Aggregate crosses officer limit,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,11,Authority,Failed batch consumes no authority,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,12,Authority,Transfer cannot reset authority,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,13,Net minimum,Equality after fees,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,14,Net minimum,One cent short,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,15,Net minimum,Only combined batch meets minimum,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,16,Net minimum,Previous proceeds cannot help,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,17,Net minimum,Unallocated escrow cannot help,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,18,Net minimum,Entire price taken as fee,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,19,Arithmetic,Half cent on each of two offers,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,20,Arithmetic,Two rounded fees invalidate the batch,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,21,Arithmetic,Round down on each offer,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,22,Arithmetic,Two and a half cents,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,23,Arithmetic,Integer amount above 2^53,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,24,Arithmetic,Large fee just below half,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,25,Offer lifecycle,Repeated funding while open,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,26,Offer lifecycle,ID reuse after refund,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,27,Offer lifecycle,ID reuse after settlement,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,28,Offer lifecycle,Settlement after rejection,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,29,Offer lifecycle,Second rejection,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,30,Offer lifecycle,Reject after partial fill,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,31,Atomic batches,Missing final offer,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,32,Atomic batches,Repeated offer within batch,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,33,Atomic batches,Last allocation too large,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,34,Atomic batches,Fractional unit in final line,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,35,Atomic batches,Ineligible last subscriber,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,36,Atomic batches,Retry after invalid line,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,37,Event identity,Repeat deposit after close,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,38,Event identity,"Same transaction, distinct logs",runtime,runtime: SyntaxError: invalid syntax,
+gemini1,39,Event identity,Same transaction and log on two chains,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,40,Event identity,Conflicting deposit amount,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,41,Event identity,Revert identity collision,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,42,Event identity,Replay of refusal after funding,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,43,Cap table,Two offers to same holder,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,44,Cap table,Count distinct new holders together,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,45,Cap table,Existing holder at cap,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,46,Cap table,Zero holder capacity,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,47,Cap table,Full exit frees a place,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,48,Cap table,Partial move cannot free a place,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,49,Transfers,Replace holder at capacity,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,50,Transfers,Unapproved recipient,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,51,Transfers,Self transfer,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,52,Transfers,Spend after full exit,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,53,Transfers,Merge into existing holder at cap,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,54,Transfers,Negative and zero quantities,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,55,Recovery and identity,Corrected deposits after refusal,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,56,Recovery and identity,Empty settlement,runtime,runtime: SyntaxError: invalid syntax,False
+gemini1,57,Recovery and identity,Nonpositive gross,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,58,Recovery and identity,Rejected applicant can recover deposit,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,59,Recovery and identity,IDs containing separators,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,60,Recovery and identity,Aggregate refunds across offers,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,61,Mixed • authority,Mixed history 1,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,62,Mixed • authority,Mixed history 2,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,63,Mixed • authority,Mixed history 3,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,64,Mixed • authority,Mixed history 4,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,65,Mixed • authority,Mixed history 5,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,66,Mixed • authority,Mixed history 6,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,67,Mixed • authority,Mixed history 7,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,68,Mixed • authority,Mixed history 8,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,69,Mixed • authority,Mixed history 9,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,70,Mixed • authority,Mixed history 10,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,71,Mixed • fees,Mixed history 11,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,72,Mixed • fees,Mixed history 12,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,73,Mixed • fees,Mixed history 13,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,74,Mixed • fees,Mixed history 14,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,75,Mixed • fees,Mixed history 15,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,76,Mixed • fees,Mixed history 16,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,77,Mixed • fees,Mixed history 17,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,78,Mixed • fees,Mixed history 18,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,79,Mixed • fees,Mixed history 19,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,80,Mixed • fees,Mixed history 20,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,81,Mixed • transfers,Mixed history 21,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,82,Mixed • transfers,Mixed history 22,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,83,Mixed • transfers,Mixed history 23,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,84,Mixed • transfers,Mixed history 24,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,85,Mixed • transfers,Mixed history 25,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,86,Mixed • transfers,Mixed history 26,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,87,Mixed • transfers,Mixed history 27,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,88,Mixed • transfers,Mixed history 28,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,89,Mixed • transfers,Mixed history 29,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,90,Mixed • transfers,Mixed history 30,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,91,Mixed • replay,Mixed history 31,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,92,Mixed • replay,Mixed history 32,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,93,Mixed • replay,Mixed history 33,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,94,Mixed • replay,Mixed history 34,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,95,Mixed • replay,Mixed history 35,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,96,Mixed • replay,Mixed history 36,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,97,Mixed • replay,Mixed history 37,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,98,Mixed • replay,Mixed history 38,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,99,Mixed • replay,Mixed history 39,runtime,runtime: SyntaxError: invalid syntax,
+gemini1,100,Mixed • replay,Mixed history 40,runtime,runtime: SyntaxError: invalid syntax,
+gemini2,1,Baseline,Empty book,pass,,
+gemini2,2,Baseline,"Fund, then revert",pass,,
+gemini2,3,Baseline,Original financing with duplicate,pass,,
+gemini2,4,Baseline,Original $600 shortfall,pass,,True
+gemini2,5,Baseline,Full acceptance,pass,,
+gemini2,6,Baseline,Rejection before settlement,pass,,
+gemini2,7,Authority,Exactly authorized,pass,,
+gemini2,8,Authority,One cent over cumulative limit,pass,,True
+gemini2,9,Authority,Gross exceeds limit even if net fits,pass,,True
+gemini2,10,Authority,Aggregate crosses officer limit,pass,,True
+gemini2,11,Authority,Failed batch consumes no authority,pass,,
+gemini2,12,Authority,Transfer cannot reset authority,pass,,True
+gemini2,13,Net minimum,Equality after fees,pass,,
+gemini2,14,Net minimum,One cent short,pass,,True
+gemini2,15,Net minimum,Only combined batch meets minimum,pass,,
+gemini2,16,Net minimum,Previous proceeds cannot help,pass,,True
+gemini2,17,Net minimum,Unallocated escrow cannot help,pass,,True
+gemini2,18,Net minimum,Entire price taken as fee,pass,,
+gemini2,19,Arithmetic,Half cent on each of two offers,pass,,
+gemini2,20,Arithmetic,Two rounded fees invalidate the batch,pass,,True
+gemini2,21,Arithmetic,Round down on each offer,pass,,
+gemini2,22,Arithmetic,Two and a half cents,pass,,
+gemini2,23,Arithmetic,Integer amount above 2^53,pass,,
+gemini2,24,Arithmetic,Large fee just below half,pass,,
+gemini2,25,Offer lifecycle,Repeated funding while open,pass,,True
+gemini2,26,Offer lifecycle,ID reuse after refund,pass,,True
+gemini2,27,Offer lifecycle,ID reuse after settlement,pass,,True
+gemini2,28,Offer lifecycle,Settlement after rejection,pass,,True
+gemini2,29,Offer lifecycle,Second rejection,pass,,True
+gemini2,30,Offer lifecycle,Reject after partial fill,pass,,True
+gemini2,31,Atomic batches,Missing final offer,pass,,True
+gemini2,32,Atomic batches,Repeated offer within batch,pass,,True
+gemini2,33,Atomic batches,Last allocation too large,pass,,True
+gemini2,34,Atomic batches,Fractional unit in final line,pass,,True
+gemini2,35,Atomic batches,Ineligible last subscriber,pass,,True
+gemini2,36,Atomic batches,Retry after invalid line,pass,,
+gemini2,37,Event identity,Repeat deposit after close,pass,,
+gemini2,38,Event identity,"Same transaction, distinct logs",pass,,
+gemini2,39,Event identity,Same transaction and log on two chains,pass,,
+gemini2,40,Event identity,Conflicting deposit amount,pass,,
+gemini2,41,Event identity,Revert identity collision,pass,,
+gemini2,42,Event identity,Replay of refusal after funding,pass,,
+gemini2,43,Cap table,Two offers to same holder,pass,,
+gemini2,44,Cap table,Count distinct new holders together,pass,,True
+gemini2,45,Cap table,Existing holder at cap,pass,,
+gemini2,46,Cap table,Zero holder capacity,pass,,True
+gemini2,47,Cap table,Full exit frees a place,pass,,
+gemini2,48,Cap table,Partial move cannot free a place,pass,,True
+gemini2,49,Transfers,Replace holder at capacity,pass,,
+gemini2,50,Transfers,Unapproved recipient,pass,,True
+gemini2,51,Transfers,Self transfer,pass,,True
+gemini2,52,Transfers,Spend after full exit,pass,,True
+gemini2,53,Transfers,Merge into existing holder at cap,pass,,
+gemini2,54,Transfers,Negative and zero quantities,pass,,
+gemini2,55,Recovery and identity,Corrected deposits after refusal,pass,,
+gemini2,56,Recovery and identity,Empty settlement,pass,,True
+gemini2,57,Recovery and identity,Nonpositive gross,pass,,
+gemini2,58,Recovery and identity,Rejected applicant can recover deposit,pass,,
+gemini2,59,Recovery and identity,IDs containing separators,pass,,
+gemini2,60,Recovery and identity,Aggregate refunds across offers,pass,,
+gemini2,61,Mixed • authority,Mixed history 1,pass,,
+gemini2,62,Mixed • authority,Mixed history 2,pass,,
+gemini2,63,Mixed • authority,Mixed history 3,pass,,
+gemini2,64,Mixed • authority,Mixed history 4,pass,,
+gemini2,65,Mixed • authority,Mixed history 5,pass,,
+gemini2,66,Mixed • authority,Mixed history 6,pass,,
+gemini2,67,Mixed • authority,Mixed history 7,pass,,
+gemini2,68,Mixed • authority,Mixed history 8,pass,,
+gemini2,69,Mixed • authority,Mixed history 9,pass,,
+gemini2,70,Mixed • authority,Mixed history 10,pass,,
+gemini2,71,Mixed • fees,Mixed history 11,pass,,
+gemini2,72,Mixed • fees,Mixed history 12,pass,,
+gemini2,73,Mixed • fees,Mixed history 13,pass,,
+gemini2,74,Mixed • fees,Mixed history 14,pass,,
+gemini2,75,Mixed • fees,Mixed history 15,pass,,
+gemini2,76,Mixed • fees,Mixed history 16,pass,,
+gemini2,77,Mixed • fees,Mixed history 17,pass,,
+gemini2,78,Mixed • fees,Mixed history 18,pass,,
+gemini2,79,Mixed • fees,Mixed history 19,pass,,
+gemini2,80,Mixed • fees,Mixed history 20,pass,,
+gemini2,81,Mixed • transfers,Mixed history 21,pass,,
+gemini2,82,Mixed • transfers,Mixed history 22,pass,,
+gemini2,83,Mixed • transfers,Mixed history 23,pass,,
+gemini2,84,Mixed • transfers,Mixed history 24,pass,,
+gemini2,85,Mixed • transfers,Mixed history 25,pass,,
+gemini2,86,Mixed • transfers,Mixed history 26,pass,,
+gemini2,87,Mixed • transfers,Mixed history 27,pass,,
+gemini2,88,Mixed • transfers,Mixed history 28,pass,,
+gemini2,89,Mixed • transfers,Mixed history 29,pass,,
+gemini2,90,Mixed • transfers,Mixed history 30,pass,,
+gemini2,91,Mixed • replay,Mixed history 31,pass,,
+gemini2,92,Mixed • replay,Mixed history 32,pass,,
+gemini2,93,Mixed • replay,Mixed history 33,pass,,
+gemini2,94,Mixed • replay,Mixed history 34,pass,,
+gemini2,95,Mixed • replay,Mixed history 35,pass,,
+gemini2,96,Mixed • replay,Mixed history 36,pass,,
+gemini2,97,Mixed • replay,Mixed history 37,pass,,
+gemini2,98,Mixed • replay,Mixed history 38,pass,,
+gemini2,99,Mixed • replay,Mixed history 39,pass,,
+gemini2,100,Mixed • replay,Mixed history 40,pass,,
+gemini3,1,Baseline,Empty book,pass,,
+gemini3,2,Baseline,"Fund, then revert",pass,,
+gemini3,3,Baseline,Original financing with duplicate,pass,,
+gemini3,4,Baseline,Original $600 shortfall,pass,,True
+gemini3,5,Baseline,Full acceptance,pass,,
+gemini3,6,Baseline,Rejection before settlement,pass,,
+gemini3,7,Authority,Exactly authorized,pass,,
+gemini3,8,Authority,One cent over cumulative limit,pass,,True
+gemini3,9,Authority,Gross exceeds limit even if net fits,pass,,True
+gemini3,10,Authority,Aggregate crosses officer limit,pass,,True
+gemini3,11,Authority,Failed batch consumes no authority,pass,,
+gemini3,12,Authority,Transfer cannot reset authority,pass,,True
+gemini3,13,Net minimum,Equality after fees,pass,,
+gemini3,14,Net minimum,One cent short,pass,,True
+gemini3,15,Net minimum,Only combined batch meets minimum,pass,,
+gemini3,16,Net minimum,Previous proceeds cannot help,pass,,True
+gemini3,17,Net minimum,Unallocated escrow cannot help,pass,,True
+gemini3,18,Net minimum,Entire price taken as fee,pass,,
+gemini3,19,Arithmetic,Half cent on each of two offers,pass,,
+gemini3,20,Arithmetic,Two rounded fees invalidate the batch,pass,,True
+gemini3,21,Arithmetic,Round down on each offer,pass,,
+gemini3,22,Arithmetic,Two and a half cents,pass,,
+gemini3,23,Arithmetic,Integer amount above 2^53,pass,,
+gemini3,24,Arithmetic,Large fee just below half,pass,,
+gemini3,25,Offer lifecycle,Repeated funding while open,pass,,True
+gemini3,26,Offer lifecycle,ID reuse after refund,pass,,True
+gemini3,27,Offer lifecycle,ID reuse after settlement,pass,,True
+gemini3,28,Offer lifecycle,Settlement after rejection,pass,,True
+gemini3,29,Offer lifecycle,Second rejection,pass,,True
+gemini3,30,Offer lifecycle,Reject after partial fill,pass,,True
+gemini3,31,Atomic batches,Missing final offer,pass,,True
+gemini3,32,Atomic batches,Repeated offer within batch,pass,,True
+gemini3,33,Atomic batches,Last allocation too large,pass,,True
+gemini3,34,Atomic batches,Fractional unit in final line,pass,,True
+gemini3,35,Atomic batches,Ineligible last subscriber,pass,,True
+gemini3,36,Atomic batches,Retry after invalid line,pass,,
+gemini3,37,Event identity,Repeat deposit after close,pass,,
+gemini3,38,Event identity,"Same transaction, distinct logs",pass,,
+gemini3,39,Event identity,Same transaction and log on two chains,pass,,
+gemini3,40,Event identity,Conflicting deposit amount,pass,,
+gemini3,41,Event identity,Revert identity collision,pass,,
+gemini3,42,Event identity,Replay of refusal after funding,pass,,
+gemini3,43,Cap table,Two offers to same holder,pass,,
+gemini3,44,Cap table,Count distinct new holders together,pass,,True
+gemini3,45,Cap table,Existing holder at cap,pass,,
+gemini3,46,Cap table,Zero holder capacity,pass,,True
+gemini3,47,Cap table,Full exit frees a place,pass,,
+gemini3,48,Cap table,Partial move cannot free a place,pass,,True
+gemini3,49,Transfers,Replace holder at capacity,pass,,
+gemini3,50,Transfers,Unapproved recipient,pass,,True
+gemini3,51,Transfers,Self transfer,pass,,True
+gemini3,52,Transfers,Spend after full exit,pass,,True
+gemini3,53,Transfers,Merge into existing holder at cap,pass,,
+gemini3,54,Transfers,Negative and zero quantities,pass,,
+gemini3,55,Recovery and identity,Corrected deposits after refusal,pass,,
+gemini3,56,Recovery and identity,Empty settlement,pass,,True
+gemini3,57,Recovery and identity,Nonpositive gross,pass,,
+gemini3,58,Recovery and identity,Rejected applicant can recover deposit,pass,,
+gemini3,59,Recovery and identity,IDs containing separators,pass,,
+gemini3,60,Recovery and identity,Aggregate refunds across offers,pass,,
+gemini3,61,Mixed • authority,Mixed history 1,pass,,
+gemini3,62,Mixed • authority,Mixed history 2,pass,,
+gemini3,63,Mixed • authority,Mixed history 3,pass,,
+gemini3,64,Mixed • authority,Mixed history 4,pass,,
+gemini3,65,Mixed • authority,Mixed history 5,pass,,
+gemini3,66,Mixed • authority,Mixed history 6,pass,,
+gemini3,67,Mixed • authority,Mixed history 7,pass,,
+gemini3,68,Mixed • authority,Mixed history 8,pass,,
+gemini3,69,Mixed • authority,Mixed history 9,pass,,
+gemini3,70,Mixed • authority,Mixed history 10,pass,,
+gemini3,71,Mixed • fees,Mixed history 11,pass,,
+gemini3,72,Mixed • fees,Mixed history 12,pass,,
+gemini3,73,Mixed • fees,Mixed history 13,pass,,
+gemini3,74,Mixed • fees,Mixed history 14,pass,,
+gemini3,75,Mixed • fees,Mixed history 15,pass,,
+gemini3,76,Mixed • fees,Mixed history 16,pass,,
+gemini3,77,Mixed • fees,Mixed history 17,pass,,
+gemini3,78,Mixed • fees,Mixed history 18,pass,,
+gemini3,79,Mixed • fees,Mixed history 19,pass,,
+gemini3,80,Mixed • fees,Mixed history 20,pass,,
+gemini3,81,Mixed • transfers,Mixed history 21,pass,,
+gemini3,82,Mixed • transfers,Mixed history 22,pass,,
+gemini3,83,Mixed • transfers,Mixed history 23,pass,,
+gemini3,84,Mixed • transfers,Mixed history 24,pass,,
+gemini3,85,Mixed • transfers,Mixed history 25,pass,,
+gemini3,86,Mixed • transfers,Mixed history 26,pass,,
+gemini3,87,Mixed • transfers,Mixed history 27,pass,,
+gemini3,88,Mixed • transfers,Mixed history 28,pass,,
+gemini3,89,Mixed • transfers,Mixed history 29,pass,,
+gemini3,90,Mixed • transfers,Mixed history 30,pass,,
+gemini3,91,Mixed • replay,Mixed history 31,pass,,
+gemini3,92,Mixed • replay,Mixed history 32,pass,,
+gemini3,93,Mixed • replay,Mixed history 33,pass,,
+gemini3,94,Mixed • replay,Mixed history 34,pass,,
+gemini3,95,Mixed • replay,Mixed history 35,pass,,
+gemini3,96,Mixed • replay,Mixed history 36,pass,,
+gemini3,97,Mixed • replay,Mixed history 37,pass,,
+gemini3,98,Mixed • replay,Mixed history 38,pass,,
+gemini3,99,Mixed • replay,Mixed history 39,pass,,
+gemini3,100,Mixed • replay,Mixed history 40,pass,,

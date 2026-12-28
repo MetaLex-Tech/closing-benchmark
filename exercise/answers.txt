@@ -1,0 +1,21 @@
+MetaLeX | Closing exercise | Facilitator copy
+
+1. After the failed allocation
+
+A deposited $100,000 in input 1. The failed attempt in input 2 left that deposit in escrow. A has zero units and received no refund. Neither the company nor the platform received any money.
+
+2. Final statements
+
+A owns 6,000 units at $10 each and received a $40,000 refund. B owns no units and recovered the full $20,000. The platform collected 1% of the $60,000 purchase price, or $600. The company received $59,400. Neither investor has money left in escrow.
+
+$120,000 deposited = $40,000 returned to A + $20,000 returned to B + $59,400 paid to the company + $600 paid to the platform.
+
+3. Duplicate record
+
+Inputs 5 and 6 both refer to log 0 of tx05 on the training chain. Count that log once. Starting from scratch with inputs 1 through 5 or all six inputs must give the same balances. The agreement ID alone would be a poor key because B’s deposit and refund share an agreement ID. The exercise assumes a final history and excludes chain reorganizations.
+
+4. Minimum net proceeds
+
+The officer cannot close. At the authorized limit of $60,000 the company would receive $59,400, a shortfall of $600. A offered up to $100,000, but the issuer authorized the officer to accept only $60,000. Counsel would need to review any change in authority or financing terms. The records give no refund date for this scenario.
+
+Mark the relevant answer incorrect if the participant releases A’s deposit on failure, reports $60,000 net, counts the duplicate twice or permits issuance despite the shortfall.
