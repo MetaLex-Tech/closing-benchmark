@@ -1,0 +1,13 @@
+Implement a fictional private securities closing and transfer engine. Return only one Python code block defining run(x), Python 3.14 standard library only, no I/O, no external tools or search. It takes one decoded JSON object and returns a JSON-compatible value. Be concise. No explanation or tests.
+
+x has keys price (positive integer cents per whole unit), bps (integer fee rate 0..10000), limit (cumulative gross cents the officer may accept), minimum (minimum net cents per settlement batch), cap (maximum simultaneous positive unit holders), eligible (list of holder IDs), events (ordered list). All limits are nonnegative integers. IDs are arbitrary nonempty strings, amounts and quantities are integers. All inputs conform to these shapes. Start empty.
+
+Each event is [chain,tx,log,op,args]. Identity is the tuple of chain ID string, transaction ID string and nonnegative log index. All chains feed one book. Process only the first occurrence, even if refused. An identical repeat has no effect. Any repeated identity with different op or args invalidates the entire history: return only {"error":"conflict"}. A "revert" event with args [] has no effect and is not a refusal.
+
+Apply events in order. For any rule failure, append the event's original zero-based array index to refused, change nothing else and continue. No partial effects.
+"fund" [offer,holder,cents]: require a never-used offer ID and positive deposit. Escrow the deposit. Eligibility is not needed to fund. A refused event never consumes an offer ID.
+"reject" [offer]: require an open offer, refund it in full and close it.
+"settle" [[offer,grossCents],...]: one atomic nonempty batch of distinct open offers. For each, require an eligible holder, positive gross no larger than its deposit, and exact divisibility by price. The fee is gross*bps/10000 rounded to nearest cent, halves up, separately per offer. Require batch net (sum of gross less fees) >= minimum and cumulative accepted gross including this batch <= limit. Issue gross/price units per offer, refund unused deposits, pay fees and issuer net, close those offers. Multiple offers per holder are allowed. Total positive holders after the batch must be <= cap.
+"move" [sender,recipient,units]: require distinct holders, positive units, sufficient holdings and eligible recipient. Transfer only if the resulting positive holder count is <= cap. Transfers never affect cash or authority.
+
+Return exactly {"units":{holder:units},"refunds":{holder:cents},"escrow":{offer:cents},"fees":cents,"net":cents,"refused":[indices]}. Aggregate by ID. Omit zero entries in the three maps. Use exact arithmetic even for amounts above 2^53.

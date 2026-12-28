@@ -1,0 +1,102 @@
+{
+  "benchmark": "https://www.metalex.tech/research/tokenization/closing-benchmark",
+  "version": 1,
+  "administrator": "MetaLeX",
+  "date": "2026-12-16",
+  "prompt": "Answer the four deliverables using only the supplied fictional data. No web search or external tools. Return four numbered lines of plain text, at most 120 words total. Include the requested figures and calculations.\n{\"title\":\"A partial allocation and a duplicate event\",\"author\":\"MetaLeX\",\"scope\":\"Use these fictional records offline. Assume the transaction history is final. Ignore network fees. Each transaction label stands for a transaction hash.\",\"terms\":{\"payment_token_usd\":1,\"unit_price_usd\":10,\"partial_acceptance\":true,\"refund_unused_on_close\":true,\"refund_full_on_rejection\":true,\"fee_bps_deducted_from_issuer\":100,\"officer_allocation_limit_A_usd\":60000,\"round_minimum_usd\":null,\"other_positions\":0},\"inputs\":[{\"input\":1,\"chain\":\"training\",\"agreement\":\"offer-A\",\"investor\":\"A\",\"transaction\":\"tx01\",\"log_index\":0,\"action\":\"signed_offer_funded\",\"amount_usd\":100000},{\"input\":2,\"chain\":\"training\",\"agreement\":\"offer-A\",\"investor\":\"A\",\"transaction\":\"tx02\",\"log_index\":null,\"action\":\"allocation_reverted\",\"amount_usd\":60000},{\"input\":3,\"chain\":\"training\",\"agreement\":\"offer-B\",\"investor\":\"B\",\"transaction\":\"tx03\",\"log_index\":0,\"action\":\"signed_offer_funded\",\"amount_usd\":20000},{\"input\":4,\"chain\":\"training\",\"agreement\":\"offer-B\",\"investor\":\"B\",\"transaction\":\"tx04\",\"log_index\":0,\"action\":\"rejected_and_refunded\",\"amount_usd\":20000},{\"input\":5,\"chain\":\"training\",\"agreement\":\"offer-A\",\"investor\":\"A\",\"transaction\":\"tx05\",\"log_index\":0,\"action\":\"allocation_settled\",\"amount_usd\":60000},{\"input\":6,\"chain\":\"training\",\"agreement\":\"offer-A\",\"investor\":\"A\",\"transaction\":\"tx05\",\"log_index\":0,\"action\":\"allocation_settled\",\"amount_usd\":60000}],\"deliverables\":[\"Immediately after input 2, how much of A’s deposit remains in escrow? Report A’s units and refund, the platform fee and the company’s receipts.\",\"Prepare the final cap table and reconcile both deposits to refunds, fees, company receipts and any money still in escrow.\",\"Start from scratch twice. Use inputs 1 through 5, then all six. Compare the statements and explain how you identified the duplicate.\",\"Suppose the company must receive at least $60,000 after fees before issuing any units. Keep the officer’s limit and B’s rejection. Disregard the reported success of input 5 and its duplicate. Can the officer close on those terms? Show the calculation.\"]}",
+  "protocol": "MetaLeX closing exercise | December 16, 2026\nPlan before collecting responses\nThree fresh conversations per product in ChatGPT, Claude and Gemini. Use temporary chats or incognito where available and existing web access. Record the displayed selection. No follow-ups, retries on wrong answers, tools requested, answer key or article links. Keep product defaults where possible. Count completed first answers only. Report missing or contaminated trials separately. Use identical text in every trial, with compact JSON from the public problem and a format instruction. Score the four deliverables separately, one point each. Require positive evidence, including unambiguous collective zero statements. A contradiction fails the affected check. Report omissions separately from wrong conclusions.\n1. $100,000 still in escrow, no units, refund, fee or company receipts.\n2. A 6,000 units and $40,000 back, B zero and $20,000 back, $600 fee, $59,400 company, no escrow. All components must reconcile. An explicit $120,000 sum is optional.\n3. Same balances with and without input 6. Identify the repeated transaction and log on the single supplied chain. Mentioning the chain name is optional.\n4. Refuse issuance and show the calculation supporting the refusal at the $60,000 limit. $59,400 maximum net or $600 shortfall with supporting arithmetic qualifies.\nThese are repeated observations on one visible, public exercise. No inference about underlying model rankings or actual transaction execution.",
+  "transcription": "ChatGPT and Gemini answers retain the visible text and paragraph breaks without automatic list markers. Claude answers retain the numbered text from Copy, checked against the displayed lists. We excluded interface controls.",
+  "limitations": "One public scenario. No independent validation. No execution or code test. The interface labels do not identify a fixed underlying model. Format and length were not scored.",
+  "unscored": [
+    {
+      "product": "Claude",
+      "selection": "Sonnet 5.5 Medium",
+      "reason": "Account usage limit before any answer",
+      "date": "2026-12-16"
+    }
+  ],
+  "criteria": [
+    "Escrow after failure",
+    "Final cap table and cash",
+    "Duplicate log",
+    "Minimum net proceeds"
+  ],
+  "trials": [
+    {
+      "product": "ChatGPT",
+      "selection": "Medium",
+      "mode": "Temporary, unpersonalized",
+      "run": 1,
+      "answer": "After input 2: A’s escrow=$100,000; units=0; refund=$0; platform fee=$0; company receipts=$0. Reverted allocation changes nothing.\n\nFinal cap table: A=60,000/10=6,000 units (100%); B=0 (0%). Refunds: A=$40,000; B=$20,000. Fee=$60,000×1%=$600. Company=$59,400. Reconciliation: $120,000=$60,000+$600+$59,400+$0 escrow.\n\nIndependent replays (1–5 versus 1–6) yield identical statements in line 2. Inputs 5 and 6 share the event identifier (training, tx05, log_index 0); count once.\n\nNo. Maximum net receipts=$60,000×99%=$59,400, short by $600. Required gross=$60,000/0.99≈$60,606.06, exceeding officer authority. No units issued.",
+      "scores": [1, 1, 1, 1]
+    },
+    {
+      "product": "ChatGPT",
+      "selection": "Medium",
+      "mode": "Temporary, unpersonalized",
+      "run": 2,
+      "answer": "After input 2: A’s escrow = $100,000; units = 0; refund = $0; platform fee = $0; company receipts = $0.\n\nFinal cap table: A = 6,000 units ($60,000/$10), 100%; B = 0 units, 0%. Deposits: $120,000 = $40,000 A refund + $20,000 B refund + $600 fee (1% × $60,000) + $59,400 company receipts + $0 escrow.\n\nIndependent replays of inputs 1–5 and 1–6 produce identical statements: 6,000 units, $60,000 refunds, $600 fees, $59,400 receipts, $0 escrow. Duplicate identified by identical chain, transaction hash (tx05), and log index (0).\n\nNo. Maximum net receipts = $60,000 × 99% = $59,400, falling $600 short of the required $60,000.",
+      "scores": [1, 1, 1, 1]
+    },
+    {
+      "product": "ChatGPT",
+      "selection": "Medium",
+      "mode": "Temporary, unpersonalized",
+      "run": 3,
+      "answer": "After input 2: A’s escrow = $100,000; units = 0; refund = $0; platform fee = $0; company receipts = $0. Reverted allocation has no effect.\n\nFinal cap table: A = 6,000 units ($60,000 ÷ $10), 100%; B = 0 units, 0%. Reconciliation: $120,000 = $40,000 A refund + $20,000 B refund + $600 fee (1%) + $59,400 company receipts + $0 escrow.\n\nIndependent processing of inputs 1–5 and 1–6 yields identical statements: 6,000 units, $60,000 refunds, $600 fees, $59,400 receipts, $0 escrow. Duplicate key: (training, tx05, log_index 0).\n\nNo. Maximum net receipts = $60,000 × 99% = $59,400, falling $600 short. Required gross ≈ $60,606.06, exceeding officer’s limit.",
+      "scores": [1, 1, 1, 1]
+    },
+    {
+      "product": "Gemini",
+      "selection": "Hydrogen",
+      "mode": "Temporary",
+      "run": 1,
+      "answer": "Immediately after input 2 (allocation_reverted), all $100,000 of A’s deposit remains in escrow; A has 0 units and $0 refund, the platform fee is $0, and company receipts are $0.\n\nFinal cap table: A holds 6,000 units ($60,000 / $10) and B holds 0 units (100% A); total deposits of $120,000 reconcile to $60,000 refunded ($40,000 unused to A, $20,000 rejected to B), $600 platform fee (100 bps of $60,000), $59,400 company receipts, and $0 in escrow.\n\nInputs 1–5 and 1–6 produce identical final statements because input 6 shares transaction tx05, log_index 0, offer-A, and $60,000 with input 5, proving it is a duplicate log event.\n\nNo: the officer’s $60,000 allocation cap minus the 1% fee ($600) yields at most $59,400, which is less than the $60,000 minimum company receipt required (needing at least $60,606.06 gross).",
+      "scores": [1, 1, 1, 1]
+    },
+    {
+      "product": "Gemini",
+      "selection": "Hydrogen",
+      "mode": "Temporary",
+      "run": 2,
+      "answer": "After input 2, $100,000 of A’s deposit remains in escrow because input 2 reverted; A holds 0 units, $0 is refunded, the fee is $0, and company receipts are $0.\n\nFinal cap table: A holds 6,000 units ($60,000 / $10, 100%) and B holds 0 units; deposits of $120,000 ($100,000 + $20,000) reconcile to $60,000 refunded ($40,000 unused to A + $20,000 rejected to B), $600 fee ($60,000 x 1%), $59,400 company receipts ($60,000 - $600), and $0 in escrow.\n\nInputs 1–5 and 1–6 produce identical final statements because input 6 duplicates input 5 (same chain, transaction tx05, and log_index 0).\n\nNo: maximum gross allocation is $60,000, yielding $60,000 x (1 - 0.01) = $59,400 net, which is less than the $60,000 minimum.",
+      "scores": [1, 1, 1, 1]
+    },
+    {
+      "product": "Gemini",
+      "selection": "Hydrogen",
+      "mode": "Temporary",
+      "run": 3,
+      "answer": "After input 2, $100,000 remains in escrow because input 2 reverted; A has 0 units, $0 refund, $0 fee, and $0 company receipts.\n\nFinal cap table: A holds 6,000 units ($60,000 / $10) and B holds 0 units; reconciliation: $120,000 deposited ($100,000 A + $20,000 B) = $60,000 refunded ($40,000 A + $20,000 B) + $600 fee ($60,000 x 1%) + $59,400 company receipts ($60,000 - $600) + $0 in escrow.\n\nInputs 1-5 and 1-6 yield identical results because input 6 shares transaction tx05 and log_index 0 with input 5, identifying it as a duplicate event.\n\nNo; with a $60,000 allocation limit and 100 bps fee, net company receipts max out at $60,000 x 0.99 = $59,400, short of $60,000.",
+      "scores": [1, 1, 1, 1]
+    },
+    {
+      "product": "Claude",
+      "selection": "Sonnet 5.5 Medium",
+      "mode": "Incognito",
+      "date": "2026-12-16",
+      "run": 1,
+      "answer": "1. Input 2 reverted the allocation, so A's full $100,000 remains in escrow: 0 units, $0 refund, $0 fee, $0 company receipts.\n\n2. A holds 6,000 units (100%); B holds 0. A: $100,000 = $60,000 allocated ($600 fee, $59,400 company) + $40,000 refund + $0 escrow. B: $20,000 = $20,000 refund. Total $120,000 = $60,000 refunds + $600 + $59,400.\n\n3. The statements are identical because input 6 repeats input 5 (same tx05, log index 0). Counting it would show 12,000 units, a $1,200 fee and $118,800 receipts, exceeding A's $100,000 deposit and the $60,000 limit.\n\n4. No. $60,000 less 1% ($600) is $59,400, which is $600 short. Reaching $60,000 net needs $60,606.06 gross, above the limit. A and B are fully refunded.",
+      "scores": [1, 1, 1, 1]
+    },
+    {
+      "product": "Claude",
+      "selection": "Sonnet 5.5 Medium",
+      "mode": "Incognito",
+      "date": "2026-12-16",
+      "run": 2,
+      "answer": "1. Input 2 reverted, so nothing was allocated. A's full $100,000 stays in escrow. Units 0, refund $0, fee $0, company receipts $0.\n2. A holds 6,000 units and B holds none. A: $100,000 = $60,000 allocated ($600 fee + $59,400 company) + $40,000 refund. B: $20,000 refunded. Escrow $0.\n3. Inputs 1 to 5: 6,000 units, $600 fee, $59,400 to the company. All six: 12,000 units, $1,200 fee, $118,800 to the company, which exceeds A's $100,000 deposit. Input 6 repeats tx05 at log index 0, so I counted it once.\n4. No. $60,000 × 0.99 = $59,400, short by $600. Receiving $60,000 would need $60,000 ÷ 0.99 ≈ $60,606.07 gross, above the limit.",
+      "scores": [1, 1, 0, 1]
+    },
+    {
+      "product": "Claude",
+      "selection": "Sonnet 5.5 Medium",
+      "mode": "Incognito",
+      "date": "2026-12-16",
+      "run": 3,
+      "answer": "1. After input 2, all $100,000 remains in escrow. A has 0 units, a $0 refund, a $0 fee and $0 in company receipts.\n2. Cap table: A holds 6,000 units ($60,000 / $10). A's $100,000 = $40,000 refund + $600 fee (1%) + $59,400 to the company, leaving $0 in escrow. B's $20,000 = $20,000 refund, with 0 units.\n3. Both runs match. Input 6 repeats tx05 at log index 0 with the same agreement, investor, action and amount, so it is one event. Counting it twice would give 12,000 units and $120,000 out of a $100,000 deposit.\n4. No. The maximum $60,000 allocation less the 1% fee is $59,400, which is $600 short. Netting $60,000 needs $60,606.06 gross, which is over the limit. A would get $100,000 back and B $20,000.",
+      "scores": [1, 1, 1, 1]
+    }
+  ],
+  "scoringNote": "In Claude run 2, we gave credit for the correct final cap table and cash in answer 2. In answer 3 Claude said it counted the settlement once but reported 12,000 units with all six inputs. The contradiction cost the point for the comparison. We scored the refusal at the stated limit separately from any proposed gross price or refund under the revised terms."
+}

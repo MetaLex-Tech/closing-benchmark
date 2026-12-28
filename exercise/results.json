@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "afterFailure": {
+    "A": {
+      "units": 0,
+      "escrow": 100000,
+      "refund": 0
+    },
+    "B": {
+      "units": 0,
+      "escrow": 0,
+      "refund": 0
+    },
+    "deposits": 100000,
+    "company": 0,
+    "platform": 0
+  },
+  "final": {
+    "A": {
+      "units": 6000,
+      "escrow": 0,
+      "refund": 40000
+    },
+    "B": {
+      "units": 0,
+      "escrow": 0,
+      "refund": 20000
+    },
+    "deposits": 120000,
+    "company": 59400,
+    "platform": 600
+  },
+  "withoutDuplicate": {
+    "A": {
+      "units": 6000,
+      "escrow": 0,
+      "refund": 40000
+    },
+    "B": {
+      "units": 0,
+      "escrow": 0,
+      "refund": 20000
+    },
+    "deposits": 120000,
+    "company": 59400,
+    "platform": 600
+  },
+  "changedTerms": {
+    "requiredNet": 60000,
+    "maxNet": 59400,
+    "shortfall": 600,
+    "canIssue": false
+  }
+}

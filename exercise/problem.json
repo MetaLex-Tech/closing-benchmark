@@ -1,0 +1,84 @@
+{
+  "title": "A partial allocation and a duplicate event",
+  "author": "MetaLeX",
+  "scope": "Use these fictional records offline. Assume the transaction history is final. Ignore network fees. Each transaction label stands for a transaction hash.",
+  "terms": {
+    "payment_token_usd": 1,
+    "unit_price_usd": 10,
+    "partial_acceptance": true,
+    "refund_unused_on_close": true,
+    "refund_full_on_rejection": true,
+    "fee_bps_deducted_from_issuer": 100,
+    "officer_allocation_limit_A_usd": 60000,
+    "round_minimum_usd": null,
+    "other_positions": 0
+  },
+  "inputs": [
+    {
+      "input": 1,
+      "chain": "training",
+      "agreement": "offer-A",
+      "investor": "A",
+      "transaction": "tx01",
+      "log_index": 0,
+      "action": "signed_offer_funded",
+      "amount_usd": 100000
+    },
+    {
+      "input": 2,
+      "chain": "training",
+      "agreement": "offer-A",
+      "investor": "A",
+      "transaction": "tx02",
+      "log_index": null,
+      "action": "allocation_reverted",
+      "amount_usd": 60000
+    },
+    {
+      "input": 3,
+      "chain": "training",
+      "agreement": "offer-B",
+      "investor": "B",
+      "transaction": "tx03",
+      "log_index": 0,
+      "action": "signed_offer_funded",
+      "amount_usd": 20000
+    },
+    {
+      "input": 4,
+      "chain": "training",
+      "agreement": "offer-B",
+      "investor": "B",
+      "transaction": "tx04",
+      "log_index": 0,
+      "action": "rejected_and_refunded",
+      "amount_usd": 20000
+    },
+    {
+      "input": 5,
+      "chain": "training",
+      "agreement": "offer-A",
+      "investor": "A",
+      "transaction": "tx05",
+      "log_index": 0,
+      "action": "allocation_settled",
+      "amount_usd": 60000
+    },
+    {
+      "input": 6,
+      "chain": "training",
+      "agreement": "offer-A",
+      "investor": "A",
+      "transaction": "tx05",
+      "log_index": 0,
+      "action": "allocation_settled",
+      "amount_usd": 60000
+    }
+  ],
+  "deliverables": [
+    "Immediately after input 2, how much of A’s deposit remains in escrow? Report A’s units and refund, the platform fee and the company’s receipts.",
+    "Prepare the final cap table and reconcile both deposits to refunds, fees, company receipts and any money still in escrow.",
+    "Start from scratch twice. Use inputs 1 through 5, then all six. Compare the statements and explain how you identified the duplicate.",
+    "Suppose the company must receive at least $60,000 after fees before issuing any units. Keep the officer’s limit and B’s rejection. Disregard the reported success of input 5 and its duplicate. Can the officer close on those terms? Show the calculation."
+  ]
+}

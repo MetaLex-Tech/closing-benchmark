@@ -1,0 +1,4 @@
+# Preserve the frozen archive's original bytes, including CRLF in scores.csv.
+Implementation/** -text
+exercise/** -text
+Implementation/scores.csv whitespace=cr-at-eol
